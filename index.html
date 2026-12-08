@@ -1,243 +1,152 @@
+# index.html
 
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IRON MAN - INFINITY GAUNTLET</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIDER-MAN WEB SHOOTER</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 20px;
-    min-height: 100vh;
-    background: #090b10;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080c16;color:white;
+ font-family:Arial,sans-serif;padding:15px;
 }
-
-.container {
-    width: 100%;
-    max-width: 950px;
-    text-align: center;
+.container{max-width:1100px;margin:auto;text-align:center}
+h1{color:#ef343d;letter-spacing:4px;margin-bottom:5px}
+.subtitle{color:#8293ac;font-size:12px;margin-bottom:20px}
+.stage{
+ position:relative;width:100%;aspect-ratio:16/9;
+ background:#101a2c;border:2px solid #253c61;
+ border-radius:14px;overflow:hidden;
 }
-
-h1 {
-    color: #e9b85b;
-    letter-spacing: 3px;
-    font-size: 30px;
+#video,#fx{
+ position:absolute;inset:0;width:100%;height:100%;
 }
-
-.subtitle {
-    color: #999;
-    margin-bottom: 22px;
+#video{
+ object-fit:fill;transform:scaleX(-1);
 }
-
-.camera-box {
-    width: 100%;
-    aspect-ratio: 16/9;
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    background: #171a22;
-    border: 1px solid #4b3b25;
+#fx{pointer-events:none}
+#placeholder{
+ position:absolute;inset:0;display:grid;
+ place-items:center;color:#aab6c8;
 }
-
-video, canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.controls{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:10px;margin:15px 0;
 }
-
-video { display: none; }
-canvas { display: none; pointer-events: none; }
-
-.placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #aaa;
-    padding: 20px;
+button,select{
+ padding:12px 18px;border:0;border-radius:8px;
+ color:white;background:#29364d;
+ font-weight:bold;cursor:pointer;
 }
-
-.status {
-    margin: 15px 0;
-    min-height: 20px;
-    font-size: 14px;
-    color: #e9b85b;
+.start{background:#bd2737}
+.stop{background:#454b58}
+button:disabled{opacity:.4}
+.status{
+ color:#e5c66b;margin:12px;min-height:20px;
 }
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+.panel{
+ background:#151e2d;border:1px solid #30425e;
+ padding:15px;border-radius:10px;margin-top:13px;
+ text-align:left;
 }
-
-button, select {
-    padding: 13px 17px;
-    border: 0;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #292d37;
-    color: white;
+.panel h3{color:#e7c46b;margin-top:0}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
 }
-
-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
+.data{
+ background:#202c40;padding:12px;border-radius:7px;
 }
-
-.start { background: #28bd72; color: #071b10; }
-.stop { background: #d94343; }
-.snap-button {
-    background: linear-gradient(135deg,#e5a42f,#9e5218);
+.data small{color:#9cacc2}
+.data strong{display:block;margin-top:6px;color:#fff}
+.instructions{
+ color:#b6c2d5;font-size:13px;line-height:2;
 }
-
-.panel {
-    margin-top: 18px;
-    padding: 18px;
-    background: #171a22;
-    border: 1px solid #34343c;
-    border-radius: 13px;
-    text-align: left;
-}
-
-.panel h3 { color: #e9b85b; }
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 10px;
-}
-
-.data {
-    background: #252934;
-    padding: 12px;
-    border-radius: 8px;
-}
-
-.data small { color: #9c9fac; }
-
-.data strong {
-    display: block;
-    color: #f2c66d;
-    font-size: 17px;
-    margin-top: 7px;
-}
-
-.stones {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 10px;
-}
-
-.stone {
-    background: #252934;
-    padding: 12px;
-    border-radius: 9px;
-    text-align: center;
-    font-size: 13px;
-}
-
-.dot {
-    display: inline-block;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    margin-right: 5px;
-    vertical-align: middle;
-}
-
-.notice {
-    margin-top: 18px;
-    color: #92949d;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-@media(max-width:550px) {
-    .grid { grid-template-columns: 1fr; }
-    .stones { grid-template-columns: repeat(2,1fr); }
+.red{color:#ff555e}
+.blue{color:#55aaff}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<h1>INFINITY GAUNTLET</h1>
-<div class="subtitle">IRON MAN · AVENGERS ENDGAME</div>
+<h1>SPIDER-MAN</h1>
+<div class="subtitle">ADVANCED WEB SHOOTER SYSTEM</div>
 
-<div class="camera-box">
-    <video id="video" autoplay muted playsinline></video>
-    <canvas id="canvas"></canvas>
-    <div class="placeholder" id="placeholder">
-        카메라를 켜고 손등을 카메라에 보여주세요.
-    </div>
+<div class="stage">
+ <video id="video" autoplay muted playsinline></video>
+ <canvas id="fx"></canvas>
+ <div id="placeholder">
+  카메라를 켜고 손을 화면에 보여주세요.
+ </div>
 </div>
 
-<div class="status" id="status">● 시스템 대기 중</div>
+<div class="status" id="status">SYSTEM STANDBY</div>
 
 <div class="controls">
-    <button class="start" id="startBtn">카메라 켜기</button>
-    <button class="stop" id="stopBtn" disabled>카메라 끄기</button>
-
-    <select id="cameraSelect">
-        <option value="user">전면 카메라</option>
-        <option value="environment">후면 카메라</option>
-    </select>
-
-    <button id="mirrorBtn">좌우 반전 ON</button>
-
-    <button class="snap-button" id="testSnapBtn">
-        스냅 효과 테스트
-    </button>
+ <button class="start" id="start">카메라 켜기</button>
+ <button class="stop" id="stop" disabled>카메라 끄기</button>
+ <select id="camera">
+  <option value="user">전면 카메라</option>
+  <option value="environment">후면 카메라</option>
+ </select>
+ <button id="clear">거미줄 지우기</button>
 </div>
 
 <div class="panel">
-    <h3>INFINITY STONES</h3>
-
-    <div class="stones">
-        <div class="stone"><span class="dot" style="background:#24e77a"></span>타임 스톤 · 2번</div>
-        <div class="stone"><span class="dot" style="background:#ffe33b"></span>마인드 스톤 · 21번</div>
-        <div class="stone"><span class="dot" style="background:#bd39ff"></span>파워 스톤 · 5번</div>
-        <div class="stone"><span class="dot" style="background:#25aaff"></span>스페이스 스톤 · 9번</div>
-        <div class="stone"><span class="dot" style="background:#ff3535"></span>리얼리티 스톤 · 13번</div>
-        <div class="stone"><span class="dot" style="background:#ff941c"></span>소울 스톤 · 17번</div>
-    </div>
+ <h3>WEB SHOOTER STATUS</h3>
+ <div class="grid">
+  <div class="data">
+   <small>손 인식</small>
+   <strong id="hand">대기</strong>
+  </div>
+  <div class="data">
+   <small>손 모양</small>
+   <strong id="gesture">대기</strong>
+  </div>
+  <div class="data">
+   <small>슈트</small>
+   <strong id="suit">OFF</strong>
+  </div>
+  <div class="data">
+   <small>거미줄 발사</small>
+   <strong id="web">0회</strong>
+  </div>
+  <div class="data">
+   <small>웹슈터</small>
+   <strong id="shooter">OFF</strong>
+  </div>
+  <div class="data">
+   <small>시스템</small>
+   <strong id="system">READY</strong>
+  </div>
+ </div>
 </div>
 
 <div class="panel">
-    <h3>GAUNTLET SYSTEM</h3>
-
-    <div class="grid">
-        <div class="data"><small>손 인식</small><strong id="handStatus">대기 중</strong></div>
-        <div class="data"><small>랜드마크</small><strong id="landmarkCount">0 / 21</strong></div>
-        <div class="data"><small>중지 끝 X (12번)</small><strong id="middleX">-</strong></div>
-        <div class="data"><small>중지 끝 Y (12번)</small><strong id="middleY">-</strong></div>
-        <div class="data"><small>엄지-중지 거리</small><strong id="pinchDistance">-</strong></div>
-        <div class="data"><small>스냅 상태</small><strong id="snapStatus">대기</strong></div>
-        <div class="data"><small>스톤 활성화</small><strong id="stoneStatus">0 / 6</strong></div>
-    </div>
+ <h3>GESTURE GUIDE</h3>
+ <div class="instructions">
+  <span class="red">👍 따봉</span><br>
+  엄지를 위로 들고 나머지 네 손가락을 접으면 스파이더맨 슈트가 나타납니다.<br><br>
+  <span class="blue">🕷 거미줄 발사</span><br>
+  검지와 새끼손가락을 펴고 중지와 약지를 접은 뒤 엄지를 바깥으로 펴면 거미줄을 발사합니다.<br><br>
+  거미줄은 화면에 부착된 것처럼 남습니다.
+ </div>
 </div>
 
-<div class="notice">
-    MediaPipe GestureRecognizer · VIDEO MODE<br>
-    엄지 끝 4번 + 중지 끝 12번으로 스냅 감지<br>
-    가상 랜드마크 21번은 0번과 9번의 중간 좌표<br>
-    영상과 오디오는 저장하거나 외부 서버로 전송하지 않습니다.<br>
-    MediaPipe 라이브러리와 모델은 CDN에서 불러옵니다.
+<div class="panel">
+ <h3>PRIVACY</h3>
+ <div class="instructions">
+  카메라 영상과 오디오는 저장하지 않습니다.<br>
+  오디오는 사용하지 않으며 카메라 영상은 브라우저에서 처리합니다.<br>
+  MediaPipe 라이브러리와 AI 모델은 CDN에서 다운로드됩니다.
+ </div>
 </div>
 
 </div>
@@ -245,748 +154,713 @@ button:disabled {
 <script type="module">
 
 import {
-    FilesetResolver,
-    GestureRecognizer
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+ FilesetResolver,
+ HandLandmarker
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
-const video = document.getElementById("video");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+// =====================================
+// ELEMENTS
+// =====================================
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let stream = null;
-let recognizer = null;
-let animationId = null;
-let requestId = 0;
+const video=$("video");
+const canvas=$("fx");
+const ctx=canvas.getContext("2d");
 
-let mirror = true;
-let lastVideoTime = -1;
+let stream=null;
+let handAI=null;
+let running=false;
+let busy=false;
+let requestId=0;
+let lastVideoTime=-1;
 
-let wasPinching = false;
-let pinchStarted = 0;
-let lastSnapTime = 0;
-let explosion = null;
+let W=1280,H=720;
+let currentGesture="NONE";
+let lastShot=0;
+let webCount=0;
 
-const STONES = [
-    {id:2,color:"#24ff83",glow:"#00ff88"},
-    {id:21,color:"#ffe33b",glow:"#fff000"},
-    {id:5,color:"#c238ff",glow:"#c000ff"},
-    {id:9,color:"#29aaff",glow:"#008cff"},
-    {id:13,color:"#ff3939",glow:"#ff0000"},
-    {id:17,color:"#ff941c",glow:"#ff7700"}
-];
+let webs=[];
+let projectiles=[];
+let impacts=[];
 
-const CONNECTIONS = [
-    [0,1],[1,2],[2,3],[3,4],
-    [0,5],[5,6],[6,7],[7,8],
-    [5,9],[9,10],[10,11],[11,12],
-    [9,13],[13,14],[14,15],[15,16],
-    [13,17],[17,18],[18,19],[19,20],
-    [0,17]
-];
+// =====================================
+// CAMERA SIZE
+// =====================================
 
-const FINGERS = [
-    [1,2,3,4],
-    [5,6,7,8],
-    [9,10,11,12],
-    [13,14,15,16],
-    [17,18,19,20]
-];
+function resize(){
+ W=video.videoWidth||1280;
+ H=video.videoHeight||720;
 
-function point(p) {
-    return {
-        x:(mirror ? 1-p.x:p.x)*canvas.width,
-        y:p.y*canvas.height
-    };
+ canvas.width=W;
+ canvas.height=H;
 }
 
-function distance(a,b) {
-    return Math.hypot(a.x-b.x,a.y-b.y);
+// =====================================
+// COORDINATES
+// =====================================
+
+function point(p){
+ return {
+  x:(1-p.x)*W,
+  y:p.y*H
+ };
 }
 
-// MediaPipe 초기화
-async function initialize() {
-
-    if(recognizer) return;
-
-    const vision = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-    );
-
-    const model =
-        "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
-
-    const options = {
-        baseOptions:{
-            modelAssetPath:model,
-            delegate:"GPU"
-        },
-        runningMode:"VIDEO",
-        numHands:1,
-        minHandDetectionConfidence:.5,
-        minHandPresenceConfidence:.5,
-        minTrackingConfidence:.5
-    };
-
-    try {
-        recognizer = await GestureRecognizer.createFromOptions(
-            vision,options
-        );
-    } catch(error) {
-        console.warn("GPU 실패, CPU 사용",error);
-        options.baseOptions.delegate="CPU";
-        recognizer = await GestureRecognizer.createFromOptions(
-            vision,options
-        );
-    }
+function distance(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
 }
 
-// 카메라 시작
-async function startCamera() {
+// =====================================
+// FINGER DETECTION
+// =====================================
 
-    const id = ++requestId;
-
-    $("startBtn").disabled = true;
-    $("status").textContent = "모델 불러오는 중...";
-
-    try {
-
-        if(!navigator.mediaDevices?.getUserMedia) {
-            throw new Error("HTTPS 환경에서 카메라를 사용할 수 없습니다.");
-        }
-
-        await initialize();
-
-        if(id!==requestId) return;
-
-        const newStream = await navigator.mediaDevices.getUserMedia({
-            video:{
-                facingMode:{
-                    ideal:$("cameraSelect").value
-                }
-            },
-            audio:false
-        });
-
-        if(id!==requestId) {
-            newStream.getTracks().forEach(t=>t.stop());
-            return;
-        }
-
-        stopStream();
-
-        stream=newStream;
-        video.srcObject=stream;
-
-        await video.play();
-
-        if(id!==requestId) return;
-
-        canvas.width=video.videoWidth;
-        canvas.height=video.videoHeight;
-
-        video.style.display="block";
-        canvas.style.display="block";
-        $("placeholder").style.display="none";
-
-        applyMirror();
-
-        $("status").textContent="● 인피니티 건틀렛 활성화";
-        $("stopBtn").disabled=false;
-
-        lastVideoTime=-1;
-        animationId=requestAnimationFrame(loop);
-
-        stream.getVideoTracks()[0].addEventListener("ended",()=>{
-            if(stream===newStream) stopCamera();
-        });
-
-    } catch(error) {
-
-        if(id!==requestId) return;
-        showError(error.message || error.name);
-
-    } finally {
-
-        if(id===requestId) $("startBtn").disabled=false;
-
-    }
+function extended(lm,tip,pip){
+ return distance(lm[tip],lm[0]) >
+        distance(lm[pip],lm[0])*1.12;
 }
 
-// 실시간 인식
-function loop() {
+function detectGesture(lm){
 
-    if(!stream || !recognizer) return;
+ const index=extended(lm,8,6);
+ const middle=extended(lm,12,10);
+ const ring=extended(lm,16,14);
+ const pinky=extended(lm,20,18);
 
-    if(video.readyState>=2 && video.currentTime!==lastVideoTime) {
+ const thumbOut=
+  distance(lm[4],lm[5]) >
+  distance(lm[3],lm[5])*1.15;
 
-        lastVideoTime=video.currentTime;
+ // THUMBS UP
+ const thumbUp=
+  lm[4].y < lm[3].y-.035 &&
+  !index&&!middle&&!ring&&!pinky;
 
-        if(canvas.width!==video.videoWidth ||
-           canvas.height!==video.videoHeight) {
-            canvas.width=video.videoWidth;
-            canvas.height=video.videoHeight;
-        }
+ if(thumbUp)return "THUMBS_UP";
 
-        const results=recognizer.recognizeForVideo(
-            video,performance.now()
-        );
+ // SPIDER-MAN WEB SHOOTING
+ if(index&&pinky&&!middle&&!ring&&thumbOut){
+  return "WEB";
+ }
 
-        render(results);
-
-    } else {
-        drawExplosion();
-    }
-
-    animationId=requestAnimationFrame(loop);
+ return "NONE";
 }
 
-// 손 그리기
-function render(results) {
+// =====================================
+// DRAWING HELPERS
+// =====================================
 
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    if(!results.landmarks?.length) {
-
-        $("handStatus").textContent="손 없음";
-        $("landmarkCount").textContent="0 / 21";
-        $("middleX").textContent="-";
-        $("middleY").textContent="-";
-        $("pinchDistance").textContent="-";
-        $("stoneStatus").textContent="0 / 6";
-
-        wasPinching=false;
-        pinchStarted=0;
-
-        drawExplosion();
-        return;
-    }
-
-    const lm=results.landmarks[0];
-    const points=lm.map(point);
-
-    drawLandmarks(points);
-    drawGauntlet(points);
-    drawStones(points);
-
-    detectSnap(lm,points);
-
-    $("handStatus").textContent="인식 성공";
-    $("landmarkCount").textContent="21 / 21";
-
-    $("middleX").textContent=(mirror?1-lm[12].x:lm[12].x).toFixed(4);
-    $("middleY").textContent=lm[12].y.toFixed(4);
-
-    $("stoneStatus").textContent="6 / 6";
-
-    drawExplosion();
+function line(a,b,color,width){
+ ctx.beginPath();
+ ctx.moveTo(a.x,a.y);
+ ctx.lineTo(b.x,b.y);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ ctx.stroke();
 }
 
-// 랜드마크 표시
-function drawLandmarks(points) {
+function polygon(points,fill,stroke,width=3){
+ ctx.beginPath();
 
-    ctx.lineWidth=Math.max(2,canvas.width/400);
-    ctx.strokeStyle="rgba(255,255,255,.65)";
+ points.forEach((p,i)=>{
+  if(i===0)ctx.moveTo(p.x,p.y);
+  else ctx.lineTo(p.x,p.y);
+ });
 
-    for(const [a,b] of CONNECTIONS) {
-        ctx.beginPath();
-        ctx.moveTo(points[a].x,points[a].y);
-        ctx.lineTo(points[b].x,points[b].y);
-        ctx.stroke();
-    }
+ ctx.closePath();
+ ctx.fillStyle=fill;
+ ctx.fill();
 
-    points.forEach((p,i)=>{
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,i===12?7:2.5,0,Math.PI*2);
-        ctx.fillStyle=i===12?"#ff3972":"#fff";
-        ctx.fill();
-    });
+ if(stroke){
+  ctx.strokeStyle=stroke;
+  ctx.lineWidth=width;
+  ctx.stroke();
+ }
 }
 
-// 금속 손가락
-function drawMetalFinger(points,chain,width) {
+// =====================================
+// SPIDER-MAN HAND SUIT
+// =====================================
 
-    for(let i=0;i<chain.length-1;i++) {
+function drawFinger(lm,ids,width){
 
-        const a=points[chain[i]];
-        const b=points[chain[i+1]];
-        const w=width*(1-i*.12);
+ const p=ids.map(i=>point(lm[i]));
 
-        ctx.lineCap="round";
+ // Blue outer armor
+ for(let i=0;i<p.length-1;i++){
+  line(p[i],p[i+1],"#071d48",width+7);
+ }
 
-        ctx.strokeStyle="#d5a34b";
-        ctx.lineWidth=w+5;
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(b.x,b.y);
-        ctx.stroke();
+ // Red suit surface
+ for(let i=0;i<p.length-1;i++){
+  line(p[i],p[i+1],"#c91f36",width);
+ }
 
-        const gradient=ctx.createLinearGradient(
-            a.x-w,a.y-w,b.x+w,b.y+w
-        );
+ // Silver joint bands
+ for(let i=1;i<p.length-1;i++){
+  const a=p[i];
+  const b=p[i+1];
 
-        gradient.addColorStop(0,"#ff7770");
-        gradient.addColorStop(.35,"#c71922");
-        gradient.addColorStop(.7,"#7c0711");
-        gradient.addColorStop(1,"#ed3a35");
+  const dx=b.x-a.x;
+  const dy=b.y-a.y;
+  const len=Math.hypot(dx,dy)||1;
 
-        ctx.strokeStyle=gradient;
-        ctx.lineWidth=w;
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(b.x,b.y);
-        ctx.stroke();
+  const nx=-dy/len;
+  const ny=dx/len;
 
-        ctx.fillStyle="#c6c9c9";
-        ctx.strokeStyle="#696d70";
-        ctx.lineWidth=2;
-
-        ctx.beginPath();
-        ctx.arc(b.x,b.y,w*.3,0,Math.PI*2);
-        ctx.fill();
-        ctx.stroke();
-    }
+  line(
+   {x:a.x+nx*width*.4,y:a.y+ny*width*.4},
+   {x:a.x-nx*width*.4,y:a.y-ny*width*.4},
+   "#b9c5d8",2
+  );
+ }
 }
 
-// 건틀렛 모델
-function drawGauntlet(points) {
+function drawSuit(lm){
 
-    const wrist=points[0];
+ const p=lm.map(point);
 
-    const center={
-        x:(points[5].x+points[9].x+points[13].x+points[17].x)/4,
-        y:(points[5].y+points[9].y+points[13].y+points[17].y)/4
-    };
+ const palm=[
+  p[0],p[1],p[2],p[5],p[9],
+  p[13],p[17]
+ ];
 
-    const width=Math.max(
-        distance(points[5],points[17]),
-        canvas.width*.04
-    );
+ // Palm outer armor
+ polygon(palm,"#102d66","#070d20",width*.012);
 
-    const fingerWidth=Math.max(8,width*.16);
+ // Red inner armor
+ const center={
+  x:(p[0].x+p[9].x)/2,
+  y:(p[0].y+p[9].y)/2
+ };
 
-    FINGERS.forEach(chain=>{
-        drawMetalFinger(points,chain,fingerWidth);
-    });
+ const inner=palm.map(q=>({
+  x:center.x+(q.x-center.x)*.87,
+  y:center.y+(q.y-center.y)*.87
+ }));
 
-    const palm=[
-        points[0],points[5],points[9],
-        points[13],points[17]
-    ];
+ polygon(inner,"#b91f35","#ed4050",3);
 
-    const expanded=palm.map(p=>({
-        x:center.x+(p.x-center.x)*1.25,
-        y:center.y+(p.y-center.y)*1.22
-    }));
+ // Fingers
+ const w=Math.max(9,W*.013);
 
-    function drawPolygon(fill,stroke,lineWidth) {
-        ctx.beginPath();
-        expanded.forEach((p,i)=>{
-            if(i===0) ctx.moveTo(p.x,p.y);
-            else ctx.lineTo(p.x,p.y);
-        });
-        ctx.closePath();
-        ctx.fillStyle=fill;
-        ctx.strokeStyle=stroke;
-        ctx.lineWidth=lineWidth;
-        ctx.fill();
-        ctx.stroke();
-    }
+ drawFinger(lm,[1,2,3,4],w*.65);
+ drawFinger(lm,[5,6,7,8],w*.72);
+ drawFinger(lm,[9,10,11,12],w*.76);
+ drawFinger(lm,[13,14,15,16],w*.70);
+ drawFinger(lm,[17,18,19,20],w*.64);
 
-    drawPolygon("#d5a34b","#ffe3a0",3);
+ // Palm web pattern
+ ctx.save();
+ ctx.strokeStyle="rgba(240,240,255,.75)";
+ ctx.lineWidth=1.8;
 
-    const armor=ctx.createLinearGradient(
-        center.x-width,center.y,
-        center.x+width,center.y
-    );
+ const c=center;
 
-    armor.addColorStop(0,"#640b11");
-    armor.addColorStop(.25,"#d6222b");
-    armor.addColorStop(.5,"#ff5650");
-    armor.addColorStop(.75,"#a80f19");
-    armor.addColorStop(1,"#48070b");
+ for(let i=0;i<8;i++){
+  const angle=Math.PI*2*i/8;
 
-    drawPolygon(armor,"#5d1113",3);
+  ctx.beginPath();
+  ctx.moveTo(c.x,c.y);
+  ctx.lineTo(
+   c.x+Math.cos(angle)*W*.095,
+   c.y+Math.sin(angle)*W*.095
+  );
+  ctx.stroke();
+ }
 
-    // 중앙 방어판
-    ctx.beginPath();
-    ctx.ellipse(
-        center.x,center.y,
-        width*.38,width*.48,
-        0,0,Math.PI*2
-    );
+ for(let r=1;r<=4;r++){
+  ctx.beginPath();
+  ctx.ellipse(
+   c.x,c.y,
+   W*.018*r,W*.014*r,
+   0,0,Math.PI*2
+  );
+  ctx.stroke();
+ }
 
-    ctx.fillStyle="#a20d17";
-    ctx.strokeStyle="#f3c46d";
-    ctx.lineWidth=3;
-    ctx.fill();
-    ctx.stroke();
+ ctx.restore();
 
-    // 손목 갑옷
-    const dx=center.x-wrist.x;
-    const dy=center.y-wrist.y;
-    const len=Math.hypot(dx,dy)||1;
-
-    const ux=dx/len;
-    const uy=dy/len;
-    const px=-uy;
-    const py=ux;
-
-    const a={
-        x:wrist.x-ux*width*.15,
-        y:wrist.y-uy*width*.15
-    };
-
-    const b={
-        x:wrist.x-ux*width*1.55,
-        y:wrist.y-uy*width*1.55
-    };
-
-    const w=width*.85;
-
-    ctx.beginPath();
-    ctx.moveTo(a.x+px*w/2,a.y+py*w/2);
-    ctx.lineTo(b.x+px*w/2,b.y+py*w/2);
-    ctx.lineTo(b.x-px*w/2,b.y-py*w/2);
-    ctx.lineTo(a.x-px*w/2,a.y-py*w/2);
-    ctx.closePath();
-
-    const metal=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-    metal.addColorStop(0,"#f6d58d");
-    metal.addColorStop(.5,"#9d5b20");
-    metal.addColorStop(1,"#713c19");
-
-    ctx.fillStyle=metal;
-    ctx.strokeStyle="#f4d38d";
-    ctx.lineWidth=3;
-    ctx.fill();
-    ctx.stroke();
+ // Wrist web shooter
+ drawShooter(lm);
 }
 
-// 스톤 그리기
-function drawStone(x,y,color,glow,size) {
+// =====================================
+// WRIST SHOOTER
+// =====================================
 
-    size*=1+Math.sin(performance.now()/180)*.08;
+function drawShooter(lm){
 
-    ctx.save();
-    ctx.shadowBlur=size*2.2;
-    ctx.shadowColor=glow;
+ const wrist=point(lm[0]);
+ const middle=point(lm[9]);
 
-    ctx.beginPath();
-    ctx.arc(x,y,size*1.5,0,Math.PI*2);
-    ctx.fillStyle="#21120d";
-    ctx.fill();
+ const angle=Math.atan2(
+  middle.y-wrist.y,
+  middle.x-wrist.x
+ );
 
-    ctx.beginPath();
-    ctx.arc(x,y,size*1.22,0,Math.PI*2);
-    ctx.fillStyle="#e7c37c";
-    ctx.fill();
+ const size=W*.035;
 
-    ctx.beginPath();
-    ctx.arc(x,y,size,0,Math.PI*2);
-    ctx.fillStyle=color;
-    ctx.fill();
+ ctx.save();
+ ctx.translate(wrist.x,wrist.y);
+ ctx.rotate(angle);
 
-    ctx.shadowBlur=0;
-    ctx.beginPath();
-    ctx.arc(x-size*.25,y-size*.3,size*.28,0,Math.PI*2);
-    ctx.fillStyle="rgba(255,255,255,.8)";
-    ctx.fill();
+ // Cuff
+ ctx.fillStyle="#15223a";
+ ctx.strokeStyle="#b6c8db";
+ ctx.lineWidth=3;
 
-    ctx.restore();
+ ctx.fillRect(-size*1.1,-size*.65,size*2.2,size*1.3);
+ ctx.strokeRect(-size*1.1,-size*.65,size*2.2,size*1.3);
+
+ // Red side armor
+ ctx.fillStyle="#c91f35";
+ ctx.fillRect(-size*.9,-size*.52,size*1.8,size*.3);
+
+ // Shooter center
+ ctx.fillStyle="#899bb2";
+ ctx.fillRect(-size*.5,-size*.25,size,size*.55);
+
+ ctx.fillStyle="#45cfff";
+ ctx.shadowBlur=20;
+ ctx.shadowColor="#27bfff";
+ ctx.beginPath();
+ ctx.arc(0,0,size*.18,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.restore();
 }
 
-function drawStones(points) {
+// =====================================
+// WEB SHOOTING
+// =====================================
 
-    const virtual21={
-        x:(points[0].x+points[9].x)/2,
-        y:(points[0].y+points[9].y)/2
-    };
+function shootWeb(lm){
 
-    const positions={
-        2:points[2],
-        21:virtual21,
-        5:points[5],
-        9:points[9],
-        13:points[13],
-        17:points[17]
-    };
+ const wrist=point(lm[0]);
+ const index=point(lm[8]);
 
-    const size=Math.max(
-        7,distance(points[5],points[17])*.095
-    );
+ // Direction from wrist toward index tip
+ let dx=index.x-wrist.x;
+ let dy=index.y-wrist.y;
 
-    STONES.forEach(stone=>{
-        const p=positions[stone.id];
-        drawStone(p.x,p.y,stone.color,stone.glow,size);
-    });
+ const length=Math.hypot(dx,dy)||1;
+ dx/=length;
+ dy/=length;
+
+ // Web target: screen boundary
+ let t=Infinity;
+
+ if(dx>0)t=Math.min(t,(W-wrist.x)/dx);
+ if(dx<0)t=Math.min(t,(0-wrist.x)/dx);
+ if(dy>0)t=Math.min(t,(H-wrist.y)/dy);
+ if(dy<0)t=Math.min(t,(0-wrist.y)/dy);
+
+ const end={
+  x:wrist.x+dx*t,
+  y:wrist.y+dy*t
+ };
+
+ projectiles.push({
+  start:{...wrist},
+  end,
+  x:wrist.x,
+  y:wrist.y,
+  progress:0,
+  speed:.055
+ });
+
+ lastShot=performance.now();
+ webCount++;
+
+ $("web").textContent=webCount+"회";
+ $("status").textContent="WEB FIRED!";
 }
 
-// 엄지 + 중지 스냅 감지
-function detectSnap(lm,points) {
+// =====================================
+// WEB DRAWING
+// =====================================
 
-    // 엄지 끝: 4번
-    const thumb=lm[4];
+function drawWebLine(a,b,alpha=1){
 
-    // 중지 끝: 12번 (검지 8번이 아님!)
-    const middle=lm[12];
+ const dx=b.x-a.x;
+ const dy=b.y-a.y;
 
-    // 손바닥 너비로 정규화
-    const palmWidth=distance(lm[5],lm[17]);
+ ctx.save();
+ ctx.globalAlpha=alpha;
 
-    const fingerDistance=distance(thumb,middle);
-    const ratio=fingerDistance/(palmWidth||1);
+ // Main web
+ ctx.strokeStyle="#ffffff";
+ ctx.lineWidth=3;
+ ctx.shadowBlur=10;
+ ctx.shadowColor="#9de9ff";
 
-    const now=performance.now();
+ ctx.beginPath();
+ ctx.moveTo(a.x,a.y);
+ ctx.lineTo(b.x,b.y);
+ ctx.stroke();
 
-    // 두 손가락이 가까워지는 순간
-    const close=ratio<0.22;
+ // Twisted web fibers
+ ctx.strokeStyle="#b9eaff";
+ ctx.lineWidth=1;
 
-    // 두 손가락이 떨어지는 순간
-    const released=ratio>0.38;
+ const length=Math.hypot(dx,dy);
+ const nx=-dy/(length||1);
+ const ny=dx/(length||1);
 
-    $("pinchDistance").textContent=ratio.toFixed(3);
+ for(let i=1;i<7;i++){
+  const t=i/7;
 
-    if(close && !wasPinching) {
+  ctx.beginPath();
+  ctx.moveTo(
+   a.x+dx*t+nx*5,
+   a.y+dy*t+ny*5
+  );
+  ctx.lineTo(
+   a.x+dx*t-nx*5,
+   a.y+dy*t-ny*5
+  );
+  ctx.stroke();
+ }
 
-        wasPinching=true;
-        pinchStarted=now;
-
-        $("snapStatus").textContent="중지 스냅 준비";
-
-    }
-
-    if(wasPinching && released) {
-
-        const duration=now-pinchStarted;
-
-        if(
-            duration<650 &&
-            duration>40 &&
-            now-lastSnapTime>1400
-        ) {
-
-            lastSnapTime=now;
-
-            const center={
-                x:(points[4].x+points[12].x)/2,
-                y:(points[4].y+points[12].y)/2
-            };
-
-            triggerExplosion(center.x,center.y);
-
-            $("snapStatus").textContent="INFINITY SNAP!";
-            $("status").textContent="★ MIDDLE FINGER SNAP ACTIVATED ★";
-
-        } else {
-
-            $("snapStatus").textContent="대기";
-
-        }
-
-        wasPinching=false;
-        pinchStarted=0;
-    }
-
-    if(wasPinching && now-pinchStarted>900) {
-
-        wasPinching=false;
-        pinchStarted=0;
-
-        $("snapStatus").textContent="대기";
-    }
+ ctx.restore();
 }
 
-// 폭발 효과
-function triggerExplosion(x,y) {
+function drawWebAnchor(p){
 
-    const particles=[];
+ // Sticky web on the screen
+ ctx.save();
+ ctx.translate(p.x,p.y);
 
-    for(let i=0;i<130;i++) {
+ ctx.strokeStyle="#fff";
+ ctx.lineWidth=1.8;
+ ctx.shadowBlur=9;
+ ctx.shadowColor="#8bdfff";
 
-        const angle=Math.random()*Math.PI*2;
-        const speed=2+Math.random()*12;
+ const r=32;
 
-        particles.push({
-            x,y,
-            vx:Math.cos(angle)*speed,
-            vy:Math.sin(angle)*speed,
-            life:1,
-            size:2+Math.random()*7,
-            color:[
-                "#ffe45c","#ffffff","#ff9d24",
-                "#ff4242","#42dfff","#c47bff"
-            ][Math.floor(Math.random()*6)]
-        });
-    }
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4;
 
-    explosion={
-        x,y,
-        start:performance.now(),
-        particles
-    };
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+  ctx.stroke();
+ }
+
+ for(let j=1;j<=4;j++){
+  ctx.beginPath();
+  ctx.arc(0,0,j*r/4,0,Math.PI*2);
+  ctx.stroke();
+ }
+
+ ctx.restore();
 }
 
-function drawExplosion() {
+function updateProjectiles(){
 
-    if(!explosion) return;
+ for(let i=projectiles.length-1;i>=0;i--){
+  const p=projectiles[i];
 
-    const elapsed=performance.now()-explosion.start;
-    const progress=elapsed/1100;
+  p.progress+=p.speed;
 
-    if(progress>=1) {
-        explosion=null;
-        return;
-    }
+  const t=Math.min(p.progress,1);
 
-    const {x,y}=explosion;
+  p.x=p.start.x+(p.end.x-p.start.x)*t;
+  p.y=p.start.y+(p.end.y-p.start.y)*t;
 
-    if(progress<.12) {
-        ctx.fillStyle=`rgba(255,245,190,${.75*(1-progress/.12)})`;
-        ctx.fillRect(0,0,canvas.width,canvas.height);
-    }
+  drawWebLine(p.start,{x:p.x,y:p.y});
 
-    for(let i=0;i<3;i++) {
+  // Projectile tip
+  ctx.fillStyle="#fff";
+  ctx.shadowBlur=20;
+  ctx.shadowColor="#fff";
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,6,0,Math.PI*2);
+  ctx.fill();
 
-        const radius=progress*canvas.width*.65+i*15;
+  if(t>=1){
+   webs.push({
+    start:p.start,
+    end:p.end
+   });
 
-        ctx.beginPath();
-        ctx.arc(x,y,radius,0,Math.PI*2);
+   impacts.push({
+    x:p.end.x,y:p.end.y,life:1
+   });
 
-        ctx.strokeStyle=`rgba(255,205,75,${Math.max(0,1-progress)})`;
-        ctx.lineWidth=7*(1-progress)+1;
-        ctx.stroke();
-    }
+   projectiles.splice(i,1);
+  }
+ }
 
-    for(const p of explosion.particles) {
+ // Attached webs remain on screen
+ for(const w of webs){
+  drawWebLine(w.start,w.end,.9);
+  drawWebAnchor(w.end);
+ }
 
-        p.x+=p.vx;
-        p.y+=p.vy;
+ // Impact effect
+ for(let i=impacts.length-1;i>=0;i--){
+  const p=impacts[i];
 
-        p.vx*=.98;
-        p.vy*=.98;
+  p.life-=.035;
 
-        p.life-=.018;
+  ctx.beginPath();
+  ctx.arc(
+   p.x,p.y,
+   (1-p.life)*55,
+   0,Math.PI*2
+  );
+  ctx.strokeStyle=`rgba(255,255,255,${p.life})`;
+  ctx.lineWidth=3;
+  ctx.stroke();
 
-        if(p.life<=0) continue;
-
-        ctx.save();
-        ctx.globalAlpha=p.life;
-        ctx.shadowBlur=15;
-        ctx.shadowColor=p.color;
-        ctx.fillStyle=p.color;
-
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
-        ctx.fill();
-
-        ctx.restore();
-    }
-
-    const radius=20+progress*canvas.width*.2;
-
-    const gradient=ctx.createRadialGradient(x,y,0,x,y,radius);
-
-    gradient.addColorStop(0,"rgba(255,255,255,.8)");
-    gradient.addColorStop(.3,"rgba(255,190,50,.4)");
-    gradient.addColorStop(1,"rgba(255,100,0,0)");
-
-    ctx.fillStyle=gradient;
-    ctx.beginPath();
-    ctx.arc(x,y,radius,0,Math.PI*2);
-    ctx.fill();
+  if(p.life<=0)impacts.splice(i,1);
+ }
 }
 
-// 스냅 테스트
-$("testSnapBtn").onclick=()=>{
-    triggerExplosion(canvas.width/2,canvas.height/2);
+// =====================================
+// MAIN AI LOOP
+// =====================================
+
+function loop(){
+
+ if(!running)return;
+
+ if(video.readyState<2){
+  requestAnimationFrame(loop);
+  return;
+ }
+
+ if(!busy&&video.currentTime!==lastVideoTime){
+
+  busy=true;
+  lastVideoTime=video.currentTime;
+
+  try{
+
+   const result=handAI.detectForVideo(
+    video,performance.now()
+   );
+
+   if(result.landmarks?.length){
+
+    const lm=result.landmarks[0];
+
+    $("hand").textContent="DETECTED";
+
+    const gesture=detectGesture(lm);
+    currentGesture=gesture;
+
+    if(gesture==="THUMBS_UP"){
+
+     $("gesture").textContent="THUMBS UP";
+     $("suit").textContent="ACTIVE";
+     $("shooter").textContent="ACTIVE";
+     $("status").textContent="SPIDER SUIT ACTIVATED";
+
+     drawSuit(lm);
+
+    }else if(gesture==="WEB"){
+
+     $("gesture").textContent="WEB SHOOT";
+     $("suit").textContent="ACTIVE";
+     $("shooter").textContent="READY";
+
+     drawSuit(lm);
+
+     if(performance.now()-lastShot>850){
+      shootWeb(lm);
+     }
+
+    }else{
+
+     $("gesture").textContent="UNKNOWN";
+     $("suit").textContent="OFF";
+     $("shooter").textContent="OFF";
+    }
+
+   }else{
+
+    $("hand").textContent="NOT FOUND";
+    $("gesture").textContent="대기";
+    $("suit").textContent="OFF";
+    $("shooter").textContent="OFF";
+   }
+
+  }catch(e){
+   console.error(e);
+   $("status").textContent="인식 오류: "+e.message;
+  }
+
+  busy=false;
+ }
+
+ ctx.clearRect(0,0,W,H);
+
+ updateProjectiles();
+
+ requestAnimationFrame(loop);
+}
+
+// =====================================
+// AI INITIALIZATION
+// =====================================
+
+async function initializeAI(){
+
+ $("status").textContent="AI MODEL LOADING...";
+
+ const vision=await FilesetResolver.forVisionTasks(
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+ );
+
+ handAI=await HandLandmarker.createFromOptions(vision,{
+  baseOptions:{
+   modelAssetPath:
+   "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+   delegate:"GPU"
+  },
+  runningMode:"VIDEO",
+  numHands:1
+ });
+}
+
+// =====================================
+// CAMERA CONTROL
+// =====================================
+
+async function startCamera(){
+
+ const id=++requestId;
+ $("start").disabled=true;
+
+ try{
+
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("HTTPS 환경에서 실행해주세요.");
+  }
+
+  if(!handAI)await initializeAI();
+
+  if(id!==requestId)return;
+
+  const newStream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:$("camera").value,
+    width:{ideal:1280},
+    height:{ideal:720}
+   },
+   audio:false
+  });
+
+  if(id!==requestId){
+   newStream.getTracks().forEach(t=>t.stop());
+   return;
+  }
+
+  stopStream();
+
+  stream=newStream;
+  video.srcObject=stream;
+
+  await video.play();
+
+  if(id!==requestId)return;
+
+  resize();
+
+  $("placeholder").style.display="none";
+
+  running=true;
+  lastVideoTime=-1;
+
+  $("stop").disabled=false;
+  $("status").textContent="SPIDER-MAN SYSTEM ONLINE";
+
+  loop();
+
+ }catch(e){
+
+  if(id!==requestId)return;
+
+  $("status").textContent="오류: "+e.message;
+  $("system").textContent="ERROR";
+
+  console.error(e);
+  stopStream();
+
+ }finally{
+
+  if(id===requestId)$("start").disabled=false;
+ }
+}
+
+function stopStream(){
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ video.srcObject=null;
+}
+
+function stopCamera(){
+
+ ++requestId;
+ running=false;
+
+ stopStream();
+
+ $("placeholder").style.display="grid";
+
+ ctx.clearRect(0,0,W,H);
+
+ webs=[];
+ projectiles=[];
+ impacts=[];
+
+ $("hand").textContent="대기";
+ $("gesture").textContent="대기";
+ $("suit").textContent="OFF";
+ $("shooter").textContent="OFF";
+ $("status").textContent="SYSTEM STANDBY";
+ $("system").textContent="READY";
+
+ $("stop").disabled=true;
+ $("start").disabled=false;
+}
+
+// =====================================
+// BUTTON EVENTS
+// =====================================
+
+$("start").onclick=startCamera;
+$("stop").onclick=stopCamera;
+
+$("clear").onclick=()=>{
+ webs=[];
+ projectiles=[];
+ impacts=[];
+ $("status").textContent="ALL WEBS CLEARED";
 };
 
-// 좌우 반전
-function applyMirror() {
-    video.style.transform=mirror?"scaleX(-1)":"scaleX(1)";
-}
-
-$("mirrorBtn").onclick=()=>{
-    mirror=!mirror;
-    applyMirror();
-    $("mirrorBtn").textContent="좌우 반전 "+(mirror?"ON":"OFF");
+$("camera").onchange=()=>{
+ if(running)startCamera();
 };
 
-// 카메라 전환
-$("cameraSelect").onchange=()=>{
-    if(stream) startCamera();
-};
-
-// 종료
-function stopStream() {
-    if(stream) {
-        stream.getTracks().forEach(t=>t.stop());
-        stream=null;
-    }
-    video.srcObject=null;
-}
-
-function stopCamera() {
-
-    ++requestId;
-    cancelAnimationFrame(animationId);
-
-    stopStream();
-
-    video.style.display="none";
-    canvas.style.display="none";
-    $("placeholder").style.display="flex";
-
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    explosion=null;
-    wasPinching=false;
-    pinchStarted=0;
-
-    $("status").textContent="● 카메라 꺼짐";
-    $("handStatus").textContent="대기 중";
-    $("landmarkCount").textContent="0 / 21";
-    $("middleX").textContent="-";
-    $("middleY").textContent="-";
-    $("pinchDistance").textContent="-";
-    $("snapStatus").textContent="대기";
-    $("stoneStatus").textContent="0 / 6";
-
-    $("startBtn").disabled=false;
-    $("stopBtn").disabled=true;
-}
-
-function showError(message) {
-
-    $("status").textContent="⚠ "+message;
-    $("status").style.color="#ff5555";
-
-    stopStream();
-
-    video.style.display="none";
-    canvas.style.display="none";
-    $("placeholder").style.display="flex";
-
-    $("startBtn").disabled=false;
-    $("stopBtn").disabled=true;
-}
-
-$("startBtn").onclick=startCamera;
-$("stopBtn").onclick=stopCamera;
+window.addEventListener("resize",()=>{
+ if(running&&video.readyState>=2)resize();
+});
 
 window.addEventListener("pagehide",()=>{
-    ++requestId;
-    cancelAnimationFrame(animationId);
-    stopStream();
-
-    if(recognizer) {
-        recognizer.close();
-        recognizer=null;
-    }
+ running=false;
+ stopStream();
+ if(handAI)handAI.close();
 });
 
 </script>
 </body>
 </html>
+```
